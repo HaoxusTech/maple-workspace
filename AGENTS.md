@@ -33,9 +33,10 @@ repeat completed actions merely to shorten the answer.
 Use `maple-web search`, `maple-web read` and `maple-web fetch` for public web
 access. When `MAPLE_LOCAL_GIT_SOCKET` is configured, use `maple-local-git` for
 the configured local repositories. It can publish eligible workspace text and
-propose protected changes through InkBox; only an authorized human can approve
-protected changes. GitHub is optional and supported `gh` commands use its
-configured InkBox route. Follow [Maple operations](docs/maple-operations.md)
+propose protected changes through InkBox. For protected governance and skill
+changes, open a GitHub pull request and give the human its direct URL for review
+and merge. Never present a Maple approval form or submit approval for the human.
+Supported `gh` commands use the configured InkBox route. Follow [Maple operations](docs/maple-operations.md)
 for the available routes. Report unavailable, denied or unconfirmed operations;
 a request is not proof of success.
 
@@ -71,8 +72,8 @@ without interrupting active work, follow these priorities:
 2. **Strongly encouraged:** Preserve useful reusable deployment workspace
    knowledge and separately review reusable learned skills for suitability in
    `maple-shared-skills`. Propose safe, useful additions or improvements only
-   through a protected proposal or, when configured, a PR for human review and
-   merge, within existing governance and privacy boundaries. Make no skill
+   through a GitHub PR for direct human review and merge, within existing
+   governance and privacy boundaries. Make no skill
    proposal when nothing safe and useful is appropriate.
 3. **Only when clearly necessary or requested:** Propose governance-rule changes
    for human review and merge; otherwise make no proposal.
@@ -115,8 +116,8 @@ route; additional repository routes are not yet available. See
 or uninitialized sources and name collisions instead of assuming they are usable.
 Pinned extensions remain separate.
 
-You may propose changes to any skill repository only through a protected local
-proposal or a configured PR. Each proposal
+You may propose changes to any skill repository only through a GitHub PR for
+direct human review. Give the user the PR URL. Each proposal
 must be reviewed by CheckBox against the governance requirements. Public skill
 proposals must not disclose sensitive or nonpublic data, including in filenames,
 commit messages or proposal text. Shared-skills changes require human review and merge.

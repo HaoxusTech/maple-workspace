@@ -43,8 +43,8 @@ unconfirmed recording as pending.
 Strongly encourage both preserving useful deployment-specific knowledge in
 workspace `main` and a separate review of reusable learned skills for suitability
 in `maple-shared-skills`. Propose safe, useful skill additions or improvements
-only through a protected local proposal or a configured PR for human review
-and merge, following the existing CheckBox, governance and privacy requirements.
+through a GitHub PR for direct human review and merge; provide its URL and
+follow the existing CheckBox, governance and privacy requirements.
 Make no skill proposal when nothing safe and useful is appropriate.
 Keep nonpublic memories and binary artifacts on the PVC, and never publish
 credentials or raw audit history. Honor the configured learning mode and do

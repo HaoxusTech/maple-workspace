@@ -32,23 +32,12 @@ can use `--publish`. CheckBox reviews the selected material. If publication is
 confirmed but retention is pending, report both outcomes and reconcile the
 audit and refs before retrying. Keep binary artifacts on the PVC.
 
-For a governance or skills change, use its configured repository name, fetch
-its main, and submit a proposal bundle without `--publish`. The returned
-candidate identifies the proposed commit. Request the complete review question:
-
-```sh
-maple-local-git --repository REPOSITORY --base BASE --ref refs/heads/proposals/NAME \
-  --bundle /tmp/proposal.bundle
-maple-local-git --repository REPOSITORY --review-prompt --base BASE \
-  --ref refs/heads/proposals/NAME --candidate CANDIDATE
-```
-
-Send the returned `question` unchanged through the native question tool; do not
-answer it yourself. An authorized human must review the complete change and
-approve or reject it. The current Slack review supports a small single-commit
-change and the same Slack principal; report larger changes or other reviewers as
-pending rather than claiming a merge. A development allow-all CheckBox decision
-does not establish requirements-aware or sensitive-data review.
+For governance and shared-skill changes, use the GitHub protected proposal
+route below and give the human the direct pull request URL. Maple must not
+present or submit the approval. A local-only protected proposal cannot be
+approved through Maple; preserve it and report it pending until migrated or
+reconciled. A development allow-all CheckBox decision does not establish
+requirements-aware or sensitive-data review.
 
 ## Public submodules
 
@@ -153,7 +142,7 @@ issue may already exist. Check the retained outcome and the repository before
 retrying. Preserve the printed request ID and original input; a retry can repeat
 an external effect when its outcome is unconfirmed.
 
-## GitHub protected proposals (optional)
+## GitHub protected proposals
 
 From the workspace root, select a changed path relative to the submodule:
 
@@ -174,5 +163,6 @@ Both repositories are public. All skill-repository proposals require CheckBox
 review against the governance requirements, including checks against disclosure
 of sensitive or nonpublic information before publication. The stage-one
 allow-all reviewer does not provide that assessment. Leave protected-branch
-review and merge to a human; if a route is unavailable or review is not
+review and merge to a human on the GitHub pull request page. Give the user
+the direct pull request URL. If a route is unavailable or review is not
 requirements-aware, record the pending proposal and report it.
