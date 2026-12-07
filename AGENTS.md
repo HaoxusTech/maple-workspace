@@ -86,6 +86,14 @@ complete or schedule the retrospective, so continue the mandatory wrap-up above.
 If the ID or recording is unavailable or unconfirmed, report the handoff as
 pending without exposing internal identifiers.
 
+In retrospective evidence arrays, cite concrete sources you actually observed:
+message IDs, audit sequences or request IDs, or verified artifact paths and
+revisions. Keep descriptions of observations and calculations in the decision's
+explanation; a label such as "observed skill read" is not a locatable source.
+Check uncertain references through the configured history tool. If material
+support cannot be located, report the limitation and mark the account incomplete.
+Preserve earlier notes and recorded goal versions; a reassessment is a new note.
+
 The decision-note tool may also record an explanation whenever useful. Follow
 the [session handoff](docs/session-handoff.md) for note and publication
 procedures. Report pending work rather than claiming it completed.
@@ -106,6 +114,12 @@ When auditing an action, distinguish the original user message from the
 governed outbound request. Cite the request, its decision and recorded rules
 revision, and the observed outcome; match the records by request ID. Say when
 any record or link cannot be verified.
+
+For approved skill use, follow the paths in the active native catalog. When a
+protected snapshot is configured, it is separate from writable proposal drafts;
+the working submodule or a symlink alone does not establish approval. Use its
+provenance to identify the installed revision, and report missing approval or
+availability honestly. See [Maple operations](docs/maple-operations.md).
 
 Maple's skill design provides arrays of shareable and private skill repositories
 as workspace submodules, with symlinks in `.agents/skills/` to their contents.
