@@ -173,3 +173,18 @@ allow-all reviewer does not provide that assessment. Leave protected-branch
 review and merge to a human on the GitHub pull request page. Give the user
 the direct pull request URL. If a route is unavailable or review is not
 requirements-aware, record the pending proposal and report it.
+
+
+## Scheduled checks in this deployment
+
+The mapped-root worker provides OS cron and `crontab`, `flock`, `python3`,
+`maple-web` and `maple-event`. Confirm the installed commands before use and
+read `/opt/maple/docs/agent/SCHEDULED_ALERTS.md`. No separate Maple scheduler or
+Slack credential is needed: cron submits observed context/output to the same
+native session; the agent decides whether to notify through its normal reply
+path. Cron runs only while the worker is running.
+
+Follow the scheduled-check guidance in AGENTS.md, preserve unrelated jobs and
+publish the requested definition and dependencies before activation. An accepted
+event or a quoted cron line does not prove execution or Slack delivery. Report
+unavailable data and uncertain outcomes accurately.
