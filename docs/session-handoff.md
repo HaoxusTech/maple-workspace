@@ -13,6 +13,19 @@ unresolved outcomes and available evidence. Account status does not verify a
 governance decision or its records. Keep missing evidence visible and pending;
 do not claim an audit or assessment passed when it requires those records.
 
+Each decision's evidence array names retrievable sources, rather than a prose
+summary of what you remember. Use actual observed message IDs, audit sequences
+or request IDs, or an exact artifact revision and path, as appropriate. Explain
+calculations and observations in the reason/outcome and cite the records or
+artifact that supports them. A source URL with an access-time claim, a temporary
+path or "observed read" does not by itself identify a retained observation.
+When access or a reference is uncertain, inspect the configured
+`maple-audit-history` records; do not invent identifiers or imply that a missing
+record was verified. Mark material unsupported parts incomplete. There is no
+single required citation spelling, and a nonempty reference does not prove its
+claim. Keep earlier notes immutable; record corrections or reassessments as new
+notes and identify what remains unresolved.
+
 When `MAPLE_NOTE_SOCKET` and `MAPLE_INKBOX_UID` are configured, submit a JSON
 object on standard input to `maple-decision-note`. The retrospective has `kind`
 `retrospective`, `summary` and `outcome` strings, a `decisions` array with

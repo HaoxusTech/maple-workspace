@@ -64,23 +64,30 @@ To discover files, use
 and check for a truncated listing. Find the repository in `.gitmodules`. This
 fallback does not initialize Git or enable proposals; report unavailable files.
 
-## Expose initialized skills to Codex
+## Approved native skills and writable proposals
 
-The tracked `.agents/skills/shared-skills` link points to the shared-skills
-submodule. Codex discovers its skills directly after initialization; no Maple
-skill loader or per-skill links are needed. New skills appear after the pinned
-submodule revision is updated and Codex reloads its skills. The current pinned
-revision may contain no skills; a link to an uninitialized or unavailable
-submodule cannot provide them.
+Use the active native catalog's paths when invoking an installed approved skill.
+With the deployment's protected snapshot enabled, the active tree is separate
+from `.agents/shared-skills/` and other writable proposal checkouts. The native
+loader selects that tree; do not add another loader or redirect its root to a
+draft. The deployment may expose read-only provenance at
+`/approved-skills/.maple-approved-skills.json`; read it when you need to identify
+the installed repository revision. A working gitlink, local edit or symlink alone
+does not establish approval or activation.
 
-For each other configured skill repository, add one relative symlink under
-`.agents/skills/` to its initialized workspace submodule. Do not overwrite
-existing files or links, silently resolve duplicate skill names, or publish
-private repository details in this public workspace. Record links intended for
-future sessions in the workspace repository; changes to skill content still
-require a human-reviewed protected proposal or configured PR to its own
-repository. The configured InkBox routes
-determine which repositories can be initialized and receive proposals.
+Keep writable drafts for the protected GitHub proposal route. Do not discard or
+automatically publish them to refresh a skill. An authorized human merge and
+workspace pin update do not themselves prove that the running approved view
+has refreshed; inspect the actual catalog and provenance. Report refresh pending
+until confirmed. A missing catalog entry cannot be replaced by calling a draft
+"installed" or "approved".
+
+The design supports multiple shareable/private sources. This deployment has one
+shared-skills proposal route; do not infer other routes or silently resolve name
+collisions. Older deployments may still expose initialized workspace submodules
+through `.agents/skills/` symlinks. That discovery is not evidence of the protected
+snapshot boundary or approval, and remains unqualified for approved-skill claims.
+Keep nonpublic source details out of this public workspace.
 
 ## Workspace pull requests
 
