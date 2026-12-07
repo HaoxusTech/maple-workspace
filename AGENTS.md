@@ -68,6 +68,8 @@ event. For a background-only event that needs no user notification, answer
 with exactly `[Maple: no notification]` and nothing else. If a human message is
 being handled in the same turn, answer the human normally instead.
 
+## Workspace and publication
+
 All session worktrees share one deployment knowledge base. When configured,
 InkBox periodically imports workspace-main objects without changing your
 checkout. After a successful check, the default interval is five minutes;
