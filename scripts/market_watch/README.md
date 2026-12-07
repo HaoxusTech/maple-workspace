@@ -23,6 +23,20 @@ PATH, MAPLE_WEB_SOCKET, MAPLE_INKBOX_UID and MAPLE_WORKER_SOCKET from the deploy
 Invoke Python with absolute paths and bound each invocation with OS `timeout`.
 Redirect output to private logs. Verify the installed entry with `crontab -l`.
 
+All installations, removals and updates for the same OS crontab must acquire an
+exclusive flock on `/var/lock/maple-market-crontab.lock` before reading it and
+hold that lock through writing it. This shared lock is separate from each
+watch's execution lock. Provision a stable owner-controlled lock file shared by
+all instances; never unlink or replace it. Installers must use the same lock
+(for example, hold `flock -x /var/lock/maple-market-crontab.lock` around the entire
+read-modify-write procedure). Noncooperating editors cannot be protected by this
+advisory lock and require operational coordination. Do not nest cleanup inside
+an already-held installation lock. The lock is created if absent; provision it
+before concurrent use. An inaccessible lock path fails closed.
+
+Cadence eligibility uses invocation time; retrieval metadata and freshness use
+a fresh UTC measurement after the fetch completes, including network latency.
+
 Demo uses a lock and an attempted marker to avoid replaying uncertain deliveries;
 it removes only its exact cron marker after its first attempt or upon expiry.
 Expiry cleanup requires a running worker and another cron tick; it is not a

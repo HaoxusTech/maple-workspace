@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 
 SOURCE = 'https://query1.finance.yahoo.com/v8/finance/chart/MSFT?interval=1d&range=1mo'
 ZONE = ZoneInfo('America/New_York')
+CRONTAB_LOCK = Path('/var/lock/maple-market-crontab.lock')
 
 
 def above(price, threshold):
@@ -68,9 +69,15 @@ def phase(config, epoch):
 
 
 def remove(config):
-    current = subprocess.run(['crontab', '-l'], capture_output=True, text=True, check=True)
-    subprocess.run(['crontab', '-'], input=without_job(current.stdout, config['cron_marker']),
-                   text=True, check=True)
+    with CRONTAB_LOCK.open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        current = subprocess.run(['crontab', '-l'], capture_output=True, text=True, check=True)
+        subprocess.run(['crontab', '-'], input=without_job(current.stdout, config['cron_marker']),
+                       text=True, check=True)
+
+
+def utc_now():
+    return dt.datetime.now(dt.timezone.utc)
 
 
 def emit(config, level, output):
@@ -84,7 +91,7 @@ def emit(config, level, output):
 
 
 def run(config, state):
-    now = dt.datetime.now(dt.timezone.utc)
+    now = utc_now()
     demo = config['mode'] == 'demo'
     if demo:
         status = phase(config, time.time())
@@ -99,7 +106,8 @@ def run(config, state):
     try:
         response = subprocess.run(['maple-web', 'fetch', SOURCE], capture_output=True,
                                   text=True, timeout=60, check=True)
-        results = evaluate(json.loads(response.stdout), now, config)
+        retrieved_at = utc_now()
+        results = evaluate(json.loads(response.stdout), retrieved_at, config)
         for output in results:
             emit(config, 'WARNING' if output['matched'] else 'INFO', output)
     except Exception as error:
